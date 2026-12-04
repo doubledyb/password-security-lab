@@ -1,0 +1,7 @@
+Algorithm,Operation,Average time (ms),Minimum time (ms),Maximum time (ms)
+SHA-256,Hashing,0.0127,0.0101,0.0199
+SHA-256,Correct verification,0.0027,0.0015,0.0066
+SHA-256,Incorrect verification,0.0013,0.0009,0.0018
+Argon2,Hashing,61.5695,50.7461,94.6034
+Argon2,Correct verification,57.6903,49.7152,75.6813
+Argon2,Incorrect verification,58.0091,49.3968,81.9971

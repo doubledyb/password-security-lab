@@ -1,0 +1,7 @@
+Scenario,Algorithm,Dictionary size,Runs,Found,Average attempts,Average time (ms),Min time (ms),Max time (ms)
+Beginning,Argon2,7,3,True,1.0,44.2796,37.9872,56.5354
+Beginning,SHA-256,7,3,True,1.0,0.011,0.0074,0.0147
+End,Argon2,7,3,True,7.0,193.8591,190.976,195.7352
+End,SHA-256,7,3,True,7.0,0.0128,0.01,0.0176
+Not Found,Argon2,7,3,False,7.0,197.0716,191.5305,207.2875
+Not Found,SHA-256,7,3,False,7.0,0.0114,0.0103,0.0122
