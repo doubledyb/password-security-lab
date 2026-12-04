@@ -4,7 +4,6 @@ import csv
 from pathlib import Path
 
 project_root = Path(__file__).parent.parent
-passwords_file = project_root / "data" / "passwords.txt"
 result_file = project_root / "results" / "argon2_benchmark.csv"
 
 def benchmark_config(varied_param, time_cost, memory_cost, parallelism, password, runs) -> dict:
