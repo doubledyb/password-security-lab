@@ -64,4 +64,44 @@ After obtaining a database containing stored password hashes, an attacker uses a
 
 The attacker hashes each password candidate using the appropriate algorithm, salt, and parameters, then compares the result with the stolen hash.
 
-If a match is found, the attacker has successfully identified the original password. Unlike online attacks, offline dictionary attacks are not directly limited by the target website's login attempt restrictions.# password-security-lab
+If a match is found, the attacker has successfully identified the original password. Unlike online attacks, offline dictionary attacks are not directly limited by the target website's login attempt restrictions.
+
+## Project Structure
+- `src/` — CLI registration/authentication app (`main.py`, `password_manager.py`, `hashing.py`)
+- `experiments/` — Reproducible benchmarks and attack simulations (`attack_simulation.py`, `dictionary_attack.py`, `argon2_benchmark.py`, `brute_force_attack.py`)
+- `data/` — Local test wordlist (`passwords.txt`) and sample storage (`users.json`)
+- `results/` — Raw CSV outputs and generated plots (`results/graphs/`)
+- `visualization.py` — Script generating all charts directly from `results/*.csv`
+- `docs/` — Experimental methodology (`methodology.md`) and conclusions (`conclusions.md`)
+
+## How to Run
+```bash
+pip install -r requirements.txt
+
+# Run the password manager CLI (from project root)
+python -m src.main
+
+# Run experiments
+python experiments/attack_simulation.py
+python experiments/dictionary_attack.py
+python experiments/argon2_benchmark.py
+python experiments/brute_force_attack.py
+
+# Regenerate all graphs from CSVs
+python visualization.py
+```
+## Key Results & Visualizations
+- See [Methodology](docs/methodology.md) for hardware, parameters, and experimental limitations.
+- See [Conclusions](docs/conclusions.md) for hypothesis evaluation and exact metrics from `results/*.csv`.
+
+![Hashing Performance](results/graphs/hashing_performance.png)
+![Verification Performance](results/graphs/verification_performance.png)
+![Dictionary Attack](results/graphs/dictionary_attack_performance.png)
+![Argon2 Parameters](results/graphs/argon2_parameters.png)
+![Brute-Force Scaling](results/graphs/brute_force_performance.png)
+
+## Ethical Notice & Limitations
+All attack simulations run strictly offline against locally generated test hashes. Single-threaded Python timings represent a conservative lower bound compared to GPU/ASIC cracking hardware.
+
+## Acknowledgments
+All code, experiments, and data collection were written and executed by the author. AI mentoring (Google AI Studio / Gemini) was used for architecture review, debugging guidance, commit workflow tips, and editing English documentation (`README.md` and `docs/`).
